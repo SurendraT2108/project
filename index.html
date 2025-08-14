@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Automatic Door Open/Close Demo</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      padding-top: 50px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    #door {
+      position: relative;
+      width: 200px;
+      height: 300px;
+      margin: 0 auto;
+      background-color: #333;
+      border: 5px solid #555;
+      overflow: hidden;
+    }
+
+    .door-panel {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      background-color: #888;
+      transition: all 1s ease;
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      right: 0;
+    }
+
+    /* Door Opened */
+    .open .left {
+      transform: translateX(-100%);
+    }
+
+    .open .right {
+      transform: translateX(100%);
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Automatic Door Open/Close Demo</h1>
+  <div id="door" class="closed">
+    <div class="door-panel left"></div>
+    <div class="door-panel right"></div>
+  </div>
+  <div id="status">Checking time...</div>
+
+  <script>
+    function updateDoorStatus() {
+      const hour = new Date().getHours();
+      const door = document.getElementById("door");
+      const status = document.getElementById("status");
+
+      // Door OPEN from 9 AM (9) to 6 PM (17)
+      if (hour >= 9 && hour < 18) {
+        door.classList.add("open");
+        status.textContent = "Working hours 🕘 — Door is OPEN";
+      } else {
+        door.classList.remove("open");
+        status.textContent = "Closed hours 🌙 — Door is CLOSED";
+      }
+    }
+
+    updateDoorStatus(); // Run on load
+    setInterval(updateDoorStatus, 60000); // Update every minute
+  </script>
+
+</body>
+</html>
